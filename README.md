@@ -69,7 +69,7 @@ Each agent prints an inspector link; connect it to a mailbox to reach it from AS
 ## Tests
 
 ```bash
-cd uagents-python && python -m unittest test_cardkit orchestrator.test_routing orchestrator.test_inprocess tutor.test_tutor arcade.test_arcade garden.test_garden curriculum.test_concept_map
+cd uagents-python && python -m unittest test_bundles test_cardkit orchestrator.test_routing orchestrator.test_inprocess tutor.test_tutor arcade.test_arcade garden.test_garden curriculum.test_concept_map
 python -m pytest mastery                 # from the repo root
 cd spacetimedb && npm test               # database algorithms and game scoring
 cd web && npm test                       # graph helpers and play-site routing

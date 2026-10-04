@@ -6,7 +6,8 @@ Env: SPACETIMEDB_HOST (default Maincloud), SPACETIMEDB_DB, SPACETIMEDB_TOKEN.
 
 import os
 import time as time_module
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, timezone
+from datetime import time as clock_time  # not `time`: other modules import the time module under that name
 
 import requests
 
@@ -46,7 +47,7 @@ def timestamp(value):
     if isinstance(value, str):
         value = date.fromisoformat(value)
     if isinstance(value, date) and not isinstance(value, datetime):
-        value = datetime.combine(value, time(0), tzinfo=timezone.utc)
+        value = datetime.combine(value, clock_time(0), tzinfo=timezone.utc)
     micros = int(value.timestamp() * 1_000_000)
     return {"__timestamp_micros_since_unix_epoch__": micros}
 
